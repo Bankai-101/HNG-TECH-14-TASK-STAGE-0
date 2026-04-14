@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo Task Card</title>
+  <link rel="stylesheet" href="Updated To-Do CSS.css">
+</head>
+
+<body>
+  <div class="page">
+    <p class="page-label">Task — Stage 0</p>
+
+    <article data-testid="test-todo-card" id="todo-card" role="region" aria-label="Todo task: Design the new landing page">
+
+      <div class="card-header">
+        <div class="checkbox-wrap">
+          <label for="todo-complete" class="sr-only">Mark task as complete</label>
+          <input type="checkbox" id="todo-complete" data-testid="test-todo-complete-toggle" aria-label="Mark task as complete"/>
+        </div>
+
+        <div class="title-area">
+          <h2 data-testid="test-todo-title"> HNG TECH 14 {BANKAI} Todo-task 0</h2>
+
+          <div class="badge-row">
+            <span data-testid="test-todo-priority" class="badge" aria-label="Priority: High">
+              <span class="badge-dot" aria-hidden="true"></span>
+              High
+            </span>
+
+            <span data-testid="test-todo-status" id="todo-status" class="badge" aria-label="Status: In Progress">
+              In Progress
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p data-testid="test-todo-description">
+         AFOLABI SULAIMON is a full-stack web developer, digital marketer, 
+         and graphic designer who builds, grows, and designs digital experiences 
+         from the ground up. He writes clean, end-to-end code, crafts visuals that communicate and convert, 
+         and drives online growth through smart, data-backed marketing strategies.
+      </p>
+
+      <div class="divider" role="separator" aria-hidden="true"></div>
+
+      <div class="meta-group">
+        <div class="meta-row">
+          <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="3" width="12" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M5 1v3M11 1v3M2 7h12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span class="meta-label">Due date</span>
+          <time data-testid="test-todo-due-date" datetime="2026-04-30T18:00:00Z">
+            Due Apr 30, 2026
+          </time>
+        </div>
+
+        <div class="meta-row">
+          <svg class="meta-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M8 5v3.5l2.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+          </svg>
+          <span class="meta-label">Remaining</span>
+          <span
+            data-testid="test-todo-time-remaining"
+            id="time-remaining"
+            aria-live="polite"
+          ></span>
+        </div>
+      </div>
+
+      <ul data-testid="test-todo-tags" role="list" aria-label="Task tags">
+        <li data-testid="test-todo-tag-work" role="listitem">#HNG TECH</li>
+        <li data-testid="test-todo-tag-urgent" role="listitem">#BANKAI</li>
+        <li role="listitem">#Full-Stack Deveoper</li>
+      </ul>
+
+      <div class="card-actions">
+        <button data-testid="test-todo-edit-button" aria-label="Edit this task">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M11.5 2.5l2 2L5 13H3v-2L11.5 2.5z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M10 4l2 2" stroke="currentColor" stroke-width="1.4"/>
+          </svg>
+          Edit
+        </button>
+
+        <button data-testid="test-todo-delete-button" aria-label="Delete this task">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 5h10M6 5V3h4v2M4.5 5l.8 8h5.4l.8-8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Delete
+        </button>
+      </div>
+
+    </article>
+  </div>
+
+  <script>
+    var DUE_DATE = new Date('2026-04-30T18:00:00Z');
+
+    function getTimeRemaining() {
+      var now  = new Date();
+      var diff = DUE_DATE - now;
+      var abs  = Math.abs(diff);
+      var mins = Math.round(abs / 60000);
+      var hrs  = Math.round(abs / 3600000);
+      var days = Math.round(abs / 86400000);
+
+      if (diff < 0) {
+        if (mins < 60) return { text: 'Overdue by ' + mins + ' minute' + (mins !== 1 ? 's' : ''), cls: 'state-overdue' };
+        if (hrs  < 24) return { text: 'Overdue by ' + hrs  + ' hour'   + (hrs  !== 1 ? 's' : ''), cls: 'state-overdue' };
+        return           { text: 'Overdue by ' + days + ' day'    + (days !== 1 ? 's' : ''), cls: 'state-overdue' };
+      }
+      if (mins < 5)   return { text: 'Due now!',                                              cls: 'state-soon' };
+      if (hrs  < 24)  return { text: 'Due in ' + hrs  + ' hour' + (hrs  !== 1 ? 's' : ''),   cls: 'state-soon' };
+      if (days === 1) return { text: 'Due tomorrow',                                           cls: 'state-soon' };
+      return                 { text: 'Due in ' + days + ' days',                               cls: 'state-ok'   };
+    }
+
+    function updateTimeRemaining() {
+      var el  = document.getElementById('time-remaining');
+      var res = getTimeRemaining();
+      el.textContent = res.text;
+      el.className   = res.cls;
+      el.setAttribute('aria-label', 'Time remaining: ' + res.text);
+    }
+
+    document.getElementById('todo-complete').addEventListener('change', function () {
+      var card   = document.getElementById('todo-card');
+      var status = document.getElementById('todo-status');
+
+      if (this.checked) {
+        card.classList.add('card-done');
+        status.textContent = 'Done';
+        status.setAttribute('aria-label', 'Status: Done');
+        status.style.background = 'var(--status-done-bg)';
+        status.style.color      = 'var(--status-done-text)';
+      } else {
+        card.classList.remove('card-done');
+        status.textContent = 'In Progress';
+        status.setAttribute('aria-label', 'Status: In Progress');
+        status.style.background = '';
+        status.style.color      = '';
+      }
+    });
+
+    document.querySelector('[data-testid="test-todo-edit-button"]').addEventListener('click', function () {
+      console.log('edit clicked');
+    });
+
+    document.querySelector('[data-testid="test-todo-delete-button"]').addEventListener('click', function () {
+      alert('Delete this task?');
+    });
+
+    updateTimeRemaining();
+    setInterval(updateTimeRemaining, 60000);
+  </script>
+</body>
+</html>
